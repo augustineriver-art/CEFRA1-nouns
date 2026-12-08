@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>双王守城录：名词复数与所有格 · Kingdom Two Crowns Quiz</title>
+<style>
+  :root {
+    --bg-cream: #f7f4eb;
+    --panel-white: #ffffff;
+    --gold-trim: #b8860b;
+    --gold-dark: #78350f;
+    --gold-light: #fef3c7;
+    --red-team: #dc2626;
+    --blue-team: #0284c7;
+    --ink: #1e293b;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-cream);
+    color: var(--ink);
+    font-family: 'Courier New', Courier, monospace, system-ui, -apple-system, sans-serif;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 顶部卷轴栏 */
+  .top-bar {
+    height: 44px;
+    background: linear-gradient(180deg, #ffffff 0%, #f1ede2 100%);
+    border-bottom: 2px solid var(--gold-trim);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    font-weight: bold;
+    font-size: 12px;
+    z-index: 20;
+    gap: 8px;
+  }
+
+  .top-title {
+    color: var(--gold-dark);
+    letter-spacing: 0.8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .rpg-btn-sm, .rpg-select-sm {
+    background: linear-gradient(180deg, #ffffff 0%, #efe9d8 100%);
+    color: var(--ink);
+    border: 1px solid var(--gold-trim);
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .rpg-btn-sm:active { transform: translateY(1px); }
+
+  /* 上半屏：《两个国王 Kingdom: Two Crowns》风格横版双城守卫战场 */
+  .arena-section {
+    height: 46%;
+    min-height: 245px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    border-bottom: 3px solid var(--gold-trim);
+    background: linear-gradient(180deg,
+      #1e1b4b 0%,
+      #4c1d95 26%,
+      #be185d 46%,
+      #f59e0b 62%,
+      #1e293b 62%,
+      #0f172a 78%,
+      #1e3a5f 78%,
+      #0f172a 100%
+    );
+  }
+
+  .forest-silhouette {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 38%;
+    height: 68px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.78;
+    background-image:
+      linear-gradient(135deg, transparent 48%, #1e1b38 48%),
+      linear-gradient(225deg, transparent 48%, #1e1b38 48%),
+      linear-gradient(135deg, transparent 54%, #131126 54%),
+      linear-gradient(225deg, transparent 54%, #131126 54%);
+    background-size: 46px 68px, 46px 68px, 32px 52px, 32px 52px;
+    background-position: 0 bottom, 23px bottom, 12px bottom, 28px bottom;
+    background-repeat: repeat-x;
+  }
+
+  .ground-strip {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22%;
+    height: 16%;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 2px, transparent 2px, transparent 28px),
+      linear-gradient(180deg, #334155 0%, #1e293b 100%);
+    border-top: 2px solid #94a3b8;
+    border-bottom: 2px solid #38bdf8;
+    z-index: 2;
+  }
+
+  .water-reflection {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22%;
+    background:
+      repeating-linear-gradient(0deg, rgba(253, 224, 71, 0.08) 0px, rgba(253, 224, 71, 0.08) 2px, transparent 2px, transparent 8px),
+      linear-gradient(180deg, #1e3a5f 0%, #0f172a 100%);
+    z-index: 2;
+  }
+
+  .lane {
+    flex: 1;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    z-index: 4;
+  }
+
+  .lane-red { border-right: 2px solid rgba(253, 224, 71, 0.55); }
+
+  .lane-hud {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--gold-trim);
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: bold;
+    z-index: 12;
+    gap: 6px;
+  }
+
+  .hp-bar {
+    width: 72px;
+    height: 10px;
+    background: #e2e8f0;
+    border: 1px solid var(--gold-trim);
+    padding: 1px;
+  }
+  .hp-fill-red { height: 100%; background: #dc2626; transition: width 0.2s; }
+  .hp-fill-blue { height: 100%; background: #0284c7; transition: width 0.2s; }
+
+  .shield-tag {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #0284c7;
+    padding: 0 5px;
+    display: none;
+  }
+  .shield-tag.active { display: inline-block; }
+
+  .nuke-btn {
+    background: linear-gradient(180deg, #fef08a, #f59e0b);
+    border: 1px solid #78350f;
+    color: #78350f;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 2px 7px;
+    cursor: pointer;
+    box-shadow: 0 1px 0 #78350f;
+  }
+  .nuke-btn:disabled {
+    background: #cbd5e1;
+    border-color: #94a3b8;
+    color: #64748b;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .castle {
+    position: absolute;
+    bottom: 22%;
+    width: 82px;
+    height: 106px;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    filter: drop-shadow(0 4px 5px rgba(0,0,0,0.65));
+  }
+  .lane-red .castle { left: 6px; }
+  .lane-blue .castle { right: 6px; }
+
+  .castle-shield-dome {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50% 50% 0 0;
+    border: 2px solid #38bdf8;
+    background: rgba(56, 189, 248, 0.22);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+    display: none;
+    pointer-events: none;
+  }
+  .castle-shield-dome.active { display: block; }
+
+  .turret-slot {
+    position: absolute;
+    bottom: 22%;
+    z-index: 7;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+  }
+  .turret-slot.active { display: flex; }
+  .lane-red .turret-slot { left: 86px; }
+  .lane-blue .turret-slot { right: 86px; }
+
+  .castle-hit { animation: shake 0.3s ease-in-out; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .entities-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 7;
+  }
+
+  .entity-unit {
+    position: absolute;
+    bottom: 22%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+    animation: bobStep 0.55s steps(2) infinite;
+  }
+  @keyframes bobStep {
+    0% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-2px); }
+    100% { transform: translateX(-50%) translateY(0); }
+  }
+
+  .mini-hp {
+    width: 26px;
+    height: 4px;
+    background: #1e293b;
+    border: 1px solid #fff;
+    margin-bottom: 2px;
+  }
+  .mini-hp-fill { height: 100%; }
+
+  .projectile {
+    position: absolute;
+    bottom: calc(22% + 22px);
+    transform: translateX(-50%);
+    z-index: 9;
+  }
+
+  .fx-pop {
+    position: absolute;
+    bottom: calc(22% + 26px);
+    transform: translateX(-50%);
+    font-size: 22px;
+    z-index: 11;
+    animation: popScale 0.42s ease-out forwards;
+  }
+  @keyframes popScale {
+    0% { transform: translateX(-50%) scale(0.4); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1.5); opacity: 0; }
+  }
+
+  .float-label {
+    position: absolute;
+    bottom: calc(22% + 52px);
+    transform: translateX(-50%);
+    font-size: 11px;
+    font-weight: 900;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--gold-trim);
+    padding: 0 5px;
+    white-space: nowrap;
+    z-index: 12;
+    animation: floatUp 0.78s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-26px); }
+  }
+
+  .nuke-flash {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.92), rgba(245, 158, 11, 0.65));
+    z-index: 15;
+    pointer-events: none;
+    animation: flashFade 0.55s ease-out forwards;
+  }
+  @keyframes flashFade {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  /* 下半屏：双队独立答题卷轴 */
+  .quiz-section {
+    flex: 1;
+    display: flex;
+    background: var(--bg-cream);
+    overflow: hidden;
+  }
+
+  .team-console {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px;
+    position: relative;
+    overflow-y: auto;
+  }
+
+  .console-red {
+    border-right: 2px solid #e5d8b0;
+    background: linear-gradient(180deg, rgba(254, 226, 226, 0.35) 0%, var(--bg-cream) 100%);
+  }
+
+  .console-blue {
+    background: linear-gradient(180deg, rgba(224, 242, 254, 0.38) 0%, var(--bg-cream) 100%);
+  }
+
+  .console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .next-badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: #ffffff;
+    border: 1px solid var(--gold-trim);
+    color: var(--gold-dark);
+  }
+
+  .question-box {
+    background: linear-gradient(180deg, #ffffff 0%, #fcfaf3 100%);
+    border: 2px solid var(--gold-trim);
+    box-shadow: inset 0 0 0 2px #f4efe2, 0 3px 8px rgba(15, 23, 42, 0.08);
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    min-height: 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .topic-tag {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    font-size: 10px;
+    color: var(--gold-dark);
+    font-weight: bold;
+  }
+
+  .sentence-text {
+    font-size: 16px;
+    line-height: 1.48;
+    font-weight: bold;
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', system-ui, -apple-system, sans-serif;
+  }
+
+  .blank-slot {
+    display: inline-block;
+    min-width: 82px;
+    border-bottom: 2px solid #b45309;
+    color: #b45309;
+    text-align: center;
+    padding: 0 4px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .opt-btn {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f1e6 100%);
+    border: 1px solid #c9b98a;
+    box-shadow: 0 2px 0 #d6cbb0;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 8px;
+    cursor: pointer;
+    text-align: center;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    transition: all 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--gold-trim);
+    background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);
+    color: var(--gold-dark);
+  }
+
+  .opt-btn.correct-flash {
+    background: linear-gradient(180deg, #dcfce7, #bbf7d0) !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+  }
+
+  .opt-btn.wrong-flash {
+    background: linear-gradient(180deg, #fee2e2, #fecaca) !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+  }
+
+  .ult-overlay {
+    position: absolute;
+    inset: 6px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 2px solid var(--gold-trim);
+    z-index: 16;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+  }
+  .ult-overlay.active { display: flex; }
+
+  .ult-title {
+    color: var(--gold-dark);
+    font-size: 14px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .ult-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    width: 100%;
+  }
+
+  .ult-choice-btn {
+    padding: 9px 6px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    border: 2px solid var(--gold-trim);
+    cursor: pointer;
+    line-height: 1.35;
+  }
+  .c-turret { background: linear-gradient(180deg, #475569, #1e293b); }
+  .c-shield { background: linear-gradient(180deg, #0284c7, #0369a1); }
+  .c-hero   { background: linear-gradient(180deg, #d97706, #92400e); }
+  .c-healer { background: linear-gradient(180deg, #16a34a, #15803d); }
+
+  /* 弹窗与教师自定义面板 */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(241, 238, 230, 0.95);
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .teacher-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .teacher-backdrop.active { display: flex; }
+
+  .scroll-card {
+    position: relative;
+    background: linear-gradient(180deg, #ffffff 0%, #fcfaf3 60%, #f6f1e4 100%);
+    border: 2px solid var(--gold-trim);
+    box-shadow: inset 0 0 0 3px #fffdf9, 0 14px 36px rgba(15, 23, 42, 0.18);
+    max-width: 650px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px 24px;
+    text-align: center;
+    color: var(--ink);
+  }
+
+  .corner-orn {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--gold-trim);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .c-tl { top: 5px; left: 5px; border-width: 2px 0 0 2px; }
+  .c-tr { top: 5px; right: 5px; border-width: 2px 2px 0 0; }
+  .c-bl { bottom: 5px; left: 5px; border-width: 0 0 2px 2px; }
+  .c-br { bottom: 5px; right: 5px; border-width: 0 2px 2px 0; }
+
+  .chapter-ribbon {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold-dark);
+    border-top: 1px solid var(--gold-trim);
+    border-bottom: 1px solid var(--gold-trim);
+    padding: 3px 16px;
+    margin-bottom: 6px;
+    font-weight: bold;
+  }
+
+  .scroll-card h1 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--gold-dark);
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .sub-line {
+    font-size: 12px;
+    color: #475569;
+    margin: 6px 0 12px;
+    font-weight: bold;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    text-align: left;
+    background: #f8f5ec;
+    border: 1px solid #d6cbb0;
+    padding: 10px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .rule-tile {
+    background: #ffffff;
+    border: 1px solid #e2d8bd;
+    padding: 6px 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .rule-tile b { color: var(--gold-dark); }
+
+  .start-btn {
+    background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+    color: var(--gold-dark);
+    border: 2px solid var(--gold-trim);
+    padding: 11px 32px;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--gold-trim);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .start-btn:hover { background: linear-gradient(180deg, #fffbeb 0%, #fcd34d 100%); }
+
+  .teacher-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .teacher-form input, .teacher-form select {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid var(--gold-trim);
+    background: #ffffff;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .opt-4-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .custom-list-box {
+    margin-top: 10px;
+    max-height: 130px;
+    overflow-y: auto;
+    background: #f8f5ec;
+    border: 1px solid #d6cbb0;
+    padding: 8px;
+    font-size: 11px;
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 顶部状态栏 -->
+  <div class="top-bar">
+    <div class="top-title">
+      <span>👑 双王守城录</span>
+      <span style="font-size:11px;color:#92400e;">A1 名词复数 & 所有格</span>
+    </div>
+    <div class="top-controls">
+      <label style="font-size:11px;color:#78350f;">🧟 刷怪:</label>
+      <select class="rpg-select-sm" id="spawnSpeedSelect" title="调节僵尸刷出速度">
+        <option value="1600">慢速 (1.6s)</option>
+        <option value="1000" selected>标准 (1.0s)</option>
+        <option value="600">狂暴 (0.6s)</option>
+      </select>
+      <button class="rpg-btn-sm" id="openTeacherBtn" type="button">📝 教师出题</button>
+      <button class="rpg-btn-sm" id="soundToggleBtn" type="button">🔊 音效:开</button>
+      <button class="rpg-btn-sm" id="resetBtn" type="button">🔄 重置</button>
+    </div>
+  </div>
+
+  <!-- 上半屏：《两个国王》黄昏湖畔双城守卫战场 -->
+  <div class="arena-section">
+    <div class="forest-silhouette"></div>
+    <div class="ground-strip"></div>
+    <div class="water-reflection"></div>
+
+    <!-- 左侧红王战线 -->
+    <div class="lane lane-red" id="lane-red">
+      <div class="lane-hud">
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span style="color:#b91c1c;">🔴 红王城</span>
+          <div class="hp-bar"><div class="hp-fill-red" id="hp-fill-red" style="width:100%"></div></div>
+          <span id="hp-text-red">100</span>
+          <span class="shield-tag" id="shield-tag-red">🛡️0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span id="kills-red" style="color:#475569;">击杀:0</span>
+          <button class="nuke-btn" id="nuke-red" type="button" title="每城限用1次：消灭己方所有敌人">⚡清场(1)</button>
+        </div>
+      </div>
+
+      <div class="castle" id="castle-red">
+        <div class="castle-shield-dome" id="shield-dome-red"></div>
+        <svg width="80" height="104" viewBox="0 0 24 32" shape-rendering="crispEdges">
+          <rect x="11" y="0" width="1" height="5" fill="#fde047"/>
+          <rect x="12" y="0" width="5" height="3" fill="#dc2626"/>
+          <rect x="13" y="1" width="2" height="1" fill="#fde047"/>
+          <rect x="8" y="5" width="8" height="4" fill="#991b1b"/>
+          <rect x="8" y="9" width="8" height="21" fill="#64748b"/>
+          <rect x="9" y="9" width="6" height="21" fill="#94a3b8"/>
+          <rect x="2" y="12" width="5" height="18" fill="#475569"/>
+          <rect x="17" y="12" width="5" height="18" fill="#475569"/>
+          <rect x="10" y="13" width="4" height="3" fill="#f97316"/>
+          <rect x="9" y="21" width="6" height="9" fill="#1e293b"/>
+          <rect x="1" y="30" width="22" height="2" fill="#0f172a"/>
+        </svg>
+      </div>
+
+      <div class="turret-slot" id="turret-red">
+        <svg width="26" height="38" viewBox="0 0 12 18" shape-rendering="crispEdges">
+          <rect x="2" y="6" width="8" height="12" fill="#475569"/>
+          <rect x="3" y="2" width="6" height="4" fill="#d97706"/>
+          <rect x="8" y="3" width="4" height="2" fill="#1e293b"/>
+        </svg>
+      </div>
+
+      <div class="entities-layer" id="entities-red"></div>
+    </div>
+
+    <!-- 右侧蓝王战线 -->
+    <div class="lane lane-blue" id="lane-blue">
+      <div class="lane-hud">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="nuke-btn" id="nuke-blue" type="button" title="每城限用1次：消灭己方所有敌人">⚡清场(1)</button>
+          <span id="kills-blue" style="color:#475569;">击杀:0</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span class="shield-tag" id="shield-tag-blue">🛡️0</span>
+          <span id="hp-text-blue">100</span>
+          <div class="hp-bar"><div class="hp-fill-blue" id="hp-fill-blue" style="width:100%"></div></div>
+          <span style="color:#0369a1;">🔵 蓝王城</span>
+        </div>
+      </div>
+
+      <div class="castle" id="castle-blue">
+        <div class="castle-shield-dome" id="shield-dome-blue"></div>
+        <svg width="80" height="104" viewBox="0 0 24 32" shape-rendering="crispEdges">
+          <rect x="12" y="0" width="1" height="5" fill="#fde047"/>
+          <rect x="7" y="0" width="5" height="3" fill="#0284c7"/>
+          <rect x="9" y="1" width="2" height="1" fill="#fde047"/>
+          <rect x="8" y="5" width="8" height="4" fill="#0369a1"/>
+          <rect x="8" y="9" width="8" height="21" fill="#64748b"/>
+          <rect x="9" y="9" width="6" height="21" fill="#94a3b8"/>
+          <rect x="2" y="12" width="5" height="18" fill="#475569"/>
+          <rect x="17" y="12" width="5" height="18" fill="#475569"/>
+          <rect x="10" y="13" width="4" height="3" fill="#38bdf8"/>
+          <rect x="9" y="21" width="6" height="9" fill="#1e293b"/>
+          <rect x="1" y="30" width="22" height="2" fill="#0f172a"/>
+        </svg>
+      </div>
+
+      <div class="turret-slot" id="turret-blue">
+        <svg width="26" height="38" viewBox="0 0 12 18" shape-rendering="crispEdges">
+          <rect x="2" y="6" width="8" height="12" fill="#475569"/>
+          <rect x="3" y="2" width="6" height="4" fill="#0284c7"/>
+          <rect x="0" y="3" width="4" height="2" fill="#1e293b"/>
+        </svg>
+      </div>
+
+      <div class="entities-layer" id="entities-blue"></div>
+    </div>
+  </div>
+
+  <!-- 下半屏：双队独立答题台 -->
+  <div class="quiz-section">
+    <div class="team-console console-red">
+      <div class="console-header">
+        <span style="color:#b91c1c;">👑 红王军团 · 连对: <span id="streak-red">0</span></span>
+        <span class="next-badge" id="next-unit-red">下阶: 🗡️ 战士 (攻1)</span>
+      </div>
+      <div class="question-box">
+        <span class="topic-tag" id="tag-red">Plural / Possessive</span>
+        <div class="sentence-text" id="q-text-red">准备守城...</div>
+      </div>
+      <div class="options-grid" id="opts-red"></div>
+
+      <div class="ult-overlay" id="ult-red">
+        <div class="ult-title">⚡ 五连神威！请选择一项王国援军 ⚡</div>
+        <div class="ult-grid-4">
+          <button class="ult-choice-btn c-turret" type="button" onclick="pickFiveReward('red','turret')">🏰 (1) 增加城防炮塔<br><span style="font-size:10px;">自动发射炮弹击退僵尸</span></button>
+          <button class="ult-choice-btn c-shield" type="button" onclick="pickFiveReward('red','shield')">🛡️ (2) 增加城堡护盾<br><span style="font-size:10px;">获得 +25 点护盾值</span></button>
+          <button class="ult-choice-btn c-hero" type="button" onclick="pickFiveReward('red','hero')">👑 (3) 召唤英雄 (攻7)<br><span style="font-size:10px;">高血量高攻横扫战线</span></button>
+          <button class="ult-choice-btn c-healer" type="button" onclick="pickFiveReward('red','healer')">💚 (4) 召唤治疗师<br><span style="font-size:10px;">每秒为友军治疗 +1 血</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-console console-blue">
+      <div class="console-header">
+        <span style="color:#0369a1;">👑 蓝王军团 · 连对: <span id="streak-blue">0</span></span>
+        <span class="next-badge" id="next-unit-blue">下阶: 🗡️ 战士 (攻1)</span>
+      </div>
+      <div class="question-box">
+        <span class="topic-tag" id="tag-blue">Plural / Possessive</span>
+        <div class="sentence-text" id="q-text-blue">准备守城...</div>
+      </div>
+      <div class="options-grid" id="opts-blue"></div>
+
+      <div class="ult-overlay" id="ult-blue">
+        <div class="ult-title">⚡ 五连神威！请选择一项王国援军 ⚡</div>
+        <div class="ult-grid-4">
+          <button class="ult-choice-btn c-turret" type="button" onclick="pickFiveReward('blue','turret')">🏰 (1) 增加城防炮塔<br><span style="font-size:10px;">自动发射炮弹击退僵尸</span></button>
+          <button class="ult-choice-btn c-shield" type="button" onclick="pickFiveReward('blue','shield')">🛡️ (2) 增加城堡护盾<br><span style="font-size:10px;">获得 +25 点护盾值</span></button>
+          <button class="ult-choice-btn c-hero" type="button" onclick="pickFiveReward('blue','hero')">👑 (3) 召唤英雄 (攻7)<br><span style="font-size:10px;">高血量高攻横扫战线</span></button>
+          <button class="ult-choice-btn c-healer" type="button" onclick="pickFiveReward('blue','healer')">💚 (4) 召唤治疗师<br><span style="font-size:10px;">每秒为友军治疗 +1 血</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 规则与开始界面 -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="scroll-card" id="modalContent">
+      <span class="corner-orn c-tl"></span>
+      <span class="corner-orn c-tr"></span>
+      <span class="corner-orn c-bl"></span>
+      <span class="corner-orn c-br"></span>
+
+      <div class="chapter-ribbon">KINGDOM TWO CROWNS · CEFR A1 GRAMMAR</div>
+      <h1>👑 双王守城录：名词复数与所有格</h1>
+      <div class="sub-line">规则复数 · 不规则复数（children, mice, teeth, sheep）· 名词所有格 's 与 of</div>
+
+      <div class="rules-grid">
+        <div class="rule-tile"><span>🗡️🏹</span><div><b>1连对战士(攻1) · 2连对射手(攻2/距3)</b><br>连击越准，王城派出的精锐越强</div></div>
+        <div class="rule-tile"><span>🐎🧨</span><div><b>3连对骑士(攻3/速3) · 4连对炸弹人</b><br>炸弹人范围引爆，可直接炸死 4 个僵尸</div></div>
+        <div class="rule-tile"><span>⭐</span><div><b>5连对 4 选 1 策略援军</b><br>(1)炮塔 (2)护盾 (3)攻7英雄 (4)每秒回1血治疗师</div></div>
+        <div class="rule-tile"><span>🧟</span><div><b>6:4:2:1 僵尸潮</b><br>普通(6) : 疾跑(4) : 巨人(2) : 毒雾范围(1)</div></div>
+        <div class="rule-tile"><span>⚡</span><div><b>每城 1 次“清场绝技”</b><br>危机时刻可一键消灭己方战线所有敌人</div></div>
+        <div class="rule-tile"><span>🏆</span><div><b>双王胜负判定</b><br>守城时间更久（或总击杀僵尸更多）获胜</div></div>
+      </div>
+
+      <button class="start-btn" id="startGameBtn" type="button">
+        <span>◆</span>
+        <span>📯 吹响双王守城号角</span>
+        <span>◆</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 教师自定义出题弹窗 -->
+  <div class="teacher-backdrop" id="teacherBackdrop">
+    <div class="scroll-card" style="max-width:520px;">
+      <span class="corner-orn c-tl"></span>
+      <span class="corner-orn c-tr"></span>
+      <span class="corner-orn c-bl"></span>
+      <span class="corner-orn c-br"></span>
+      <div class="chapter-ribbon">TEACHER CONSOLE · 课堂自定义题库</div>
+      <h1 style="font-size:19px;margin-bottom:10px;">📝 添加自定义练习题</h1>
+
+      <form class="teacher-form" id="customQuestionForm">
+        <div>
+          <label><b>语法标签：</b></label>
+          <input type="text" id="cqTag" placeholder="例如：不规则复数 / 所有格 's" value="自定义题目" required />
+        </div>
+        <div>
+          <label><b>题干（请用 ___ 表示填空位置）：</b></label>
+          <input type="text" id="cqSentence" placeholder="例如：There are two ___ in the box." required />
+        </div>
+        <div>
+          <label><b>四个选项：</b></label>
+          <div class="opt-4-inputs">
+            <input type="text" id="cqOpt1" placeholder="选项 A" required />
+            <input type="text" id="cqOpt2" placeholder="选项 B" required />
+            <input type="text" id="cqOpt3" placeholder="选项 C" required />
+            <input type="text" id="cqOpt4" placeholder="选项 D" required />
+          </div>
+        </div>
+        <div>
+          <label><b>正确答案（需与上方四个选项之一完全一致）：</b></label>
+          <select id="cqAnsSelect"></select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:space-between;margin-top:6px;">
+          <button type="submit" class="rpg-btn-sm" style="background:#fef3c7;color:#78350f;padding:7px 14px;">➕ 加入当前题库</button>
+          <button type="button" class="rpg-btn-sm" id="clearCustomBtn" style="padding:7px 12px;">🗑️ 清空自定义</button>
+          <button type="button" class="rpg-btn-sm" id="closeTeacherBtn" style="padding:7px 12px;">✖ 关闭</button>
+        </div>
+      </form>
+
+      <div class="custom-list-box" id="customListBox">已添加自定义题目: 0 条</div>
+    </div>
+  </div>
+
+<script>
+// ==========================================
+// 1. CEFR A1 默认题库 + 教师自定义题库
+// ==========================================
+const DEFAULT_QUESTIONS = [
+  { id: 1, tag: "规则复数", q: "There are three red ___ on the kitchen table.", opts: ["apples", "apple", "apple's", "apples'"], ans: "apples" },
+  { id: 2, tag: "规则复数", q: "I have two big ___ in my schoolbag.", opts: ["boxes", "boxs", "box", "box's"], ans: "boxes" },
+  { id: 3, tag: "规则复数", q: "Look! Five yellow ___ are stopping near the school.", opts: ["buses", "buss", "bus", "bus's"], ans: "buses" },
+  { id: 4, tag: "规则复数", q: "My aunt has two cute ___ at home.", opts: ["babies", "babys", "baby", "baby's"], ans: "babies" },
+  { id: 5, tag: "规则复数", q: "In autumn, many yellow ___ fall from the trees.", opts: ["leaves", "leafs", "leaf", "leaf's"], ans: "leaves" },
+  { id: 6, tag: "规则复数", q: "Please put these clean ___ on the dinner table.", opts: ["knives", "knifes", "knife", "knife's"], ans: "knives" },
+  { id: 7, tag: "规则复数", q: "We need four ___ to make vegetable soup.", opts: ["tomatoes", "tomatos", "tomato", "tomato's"], ans: "tomatoes" },
+  { id: 8, tag: "规则复数", q: "There are many tall ___ in this big city.", opts: ["libraries", "librarys", "library", "library's"], ans: "libraries" },
+
+  { id: 9, tag: "不规则复数", q: "Many happy ___ are playing games in the park.", opts: ["children", "childs", "childrens", "child"], ans: "children" },
+  { id: 10, tag: "不规则复数", q: "Two ___ are talking near the school gate.", opts: ["men", "mans", "mens", "man"], ans: "men" },
+  { id: 11, tag: "不规则复数", q: "Those three ___ are our new English teachers.", opts: ["women", "womans", "womens", "woman"], ans: "women" },
+  { id: 12, tag: "不规则复数", q: "Brush your ___ every morning and every night!", opts: ["teeth", "tooths", "toothes", "tooth"], ans: "teeth" },
+  { id: 13, tag: "不规则复数", q: "My shoes are too small for my ___ now.", opts: ["feet", "foots", "feets", "foot"], ans: "feet" },
+  { id: 14, tag: "不规则复数", q: "Look! Two little grey ___ are running under the sofa.", opts: ["mice", "mouses", "mices", "mouse"], ans: "mice" },
+  { id: 15, tag: "不规则复数", q: "Uncle Bob has twenty white ___ on his farm.", opts: ["sheep", "sheeps", "sheepes", "sheep's"], ans: "sheep" },
+  { id: 16, tag: "不规则复数", q: "There are ten colorful ___ swimming in the river.", opts: ["fish", "fishs", "fishes'", "a fish"], ans: "fish" },
+  { id: 17, tag: "不规则复数", q: "Lots of ___ visit the Great Wall every year.", opts: ["people", "peoples", "person", "persons'"], ans: "people" },
+  { id: 18, tag: "不规则复数", q: "The white ___ are swimming in the lake.", opts: ["geese", "gooses", "geeses", "goose"], ans: "geese" },
+
+  { id: 19, tag: "所有格 's", q: "This blue bike is ___. He rides it to school.", opts: ["Tom's", "Toms", "of Tom", "Tom"], ans: "Tom's" },
+  { id: 20, tag: "所有格 's", q: "Today is ___ birthday. Let's buy her a cake!", opts: ["Lucy's", "Lucys", "of Lucy", "Lucy"], ans: "Lucy's" },
+  { id: 21, tag: "所有格 's", q: "Where is my ___ new bag? It's on the chair.", opts: ["mother's", "mothers", "of mother", "mother"], ans: "mother's" },
+  { id: 22, tag: "所有格 s'", q: "September 10th is ___ Day in China.", opts: ["Teachers'", "Teacher", "of Teachers", "Teachers"], ans: "Teachers'" },
+  { id: 23, tag: "所有格 's", q: "These small toys are in the ___ bedroom.", opts: ["children's", "childrens'", "of children", "children"], ans: "children's" },
+  { id: 24, tag: "所有格 's", q: "That cute little house is our ___ home.", opts: ["dog's", "dogs", "of dog", "dog"], ans: "dog's" },
+
+  { id: 25, tag: "所有格 of", q: "Look at the big ___! It is painted green.", opts: ["door of the classroom", "classroom's door", "classrooms door", "door's classroom"], ans: "door of the classroom" },
+  { id: 26, tag: "所有格 of", q: "What is the ___ in English?", opts: ["name of this book", "book's this name", "this book's name is", "books name"], ans: "name of this book" },
+  { id: 27, tag: "所有格 of", q: "My seat is at the ___.", opts: ["back of the bus", "bus's back", "buses back", "back's bus"], ans: "back of the bus" },
+  { id: 28, tag: "所有格 of", q: "Here is a nice ___ on my desk.", opts: ["photo of my family", "my family's photo is", "families photo", "photo's family"], ans: "photo of my family" },
+  { id: 29, tag: "所有格 of", q: "One ___ is broken, so it can't stand.", opts: ["leg of the table", "table's leg", "tables leg", "leg's table"], ans: "leg of the table" },
+  { id: 30, tag: "所有格 of", q: "Beijing is the ___.", opts: ["capital of China", "China's capital is", "Chinas capital", "capital's China"], ans: "capital of China" }
+];
+
+let customQuestions = [];
+let nextCustomId = 1001;
+
+function getActiveBank() {
+  return [...customQuestions, ...DEFAULT_QUESTIONS];
+}
+
+// ==========================================
+// 2. 音效引擎
+// ==========================================
+let soundEnabled = true;
+let audioCtx = null;
+
+function getAudioContext() {
+  try {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch (e) { return null; }
+}
+
+function playTone(freq, type, duration, delay = 0) {
+  if (!soundEnabled) return;
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+    gain.gain.setValueAtTime(0.09, ctx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + delay);
+    osc.stop(ctx.currentTime + delay + duration);
+  } catch (e) {}
+}
+
+function sfxSpawn() { playTone(540, 'triangle', 0.08); playTone(810, 'square', 0.1, 0.05); }
+function sfxBoom()  { playTone(120, 'sawtooth', 0.25); playTone(70, 'square', 0.35, 0.06); }
+function sfxWrong() { playTone(150, 'sawtooth', 0.18); playTone(110, 'sawtooth', 0.22, 0.1); }
+
+// ==========================================
+// 3. 游戏状态与兵种/僵尸配置
+// ==========================================
+const DEFENDER_SPECS = {
+  warrior: { name: "战士",   hp: 3,  atk: 1, range: 28,  speed: 1.4, cooldown: 900 },
+  archer:  { name: "射手",   hp: 2,  atk: 2, range: 115, speed: 1.3, cooldown: 1000 },
+  knight:  { name: "骑士",   hp: 6,  atk: 3, range: 32,  speed: 3.0, cooldown: 850 },
+  bomber:  { name: "炸弹人", hp: 2,  atk: 99,range: 28,  speed: 2.5, cooldown: 400 },
+  hero:    { name: "英雄",   hp: 14, atk: 7, range: 36,  speed: 3.5, cooldown: 800 },
+  healer:  { name: "治疗师", hp: 4,  atk: 0, range: 85,  speed: 1.1, cooldown: 1000 }
+};
+
+let gameRunning = false;
+let elapsedSeconds = 0;
+let spawnIntervalMs = 1000;
+let loopTimer = null;
+let spawnTimer = null;
+let secTimer = null;
+let entityIdCounter = 1;
+
+const state = {
+  red:  { hp: 100, shield: 0, streak: 0, kills: 0, turret: 0, turretCd: 0, nukeUsed: false, currentQ: null, usedIds: new Set(), defenders: [], zombies: [], projectiles: [], locked: false },
+  blue: { hp: 100, shield: 0, streak: 0, kills: 0, turret: 0, turretCd: 0, nukeUsed: false, currentQ: null, usedIds: new Set(), defenders: [], zombies: [], projectiles: [], locked: false }
+};
+
+// ==========================================
+// 4. 防作弊独立抽题
+// ==========================================
+function getNextQuestion(team) {
+  const bank = getActiveBank();
+  const other = team === 'red' ? 'blue' : 'red';
+  const otherId = state[other].currentQ ? state[other].currentQ.id : -1;
+
+  let pool = bank.filter(q => !state[team].usedIds.has(q.id) && q.id !== otherId);
+  if (pool.length === 0) {
+    state[team].usedIds.clear();
+    pool = bank.filter(q => q.id !== otherId);
+  }
+  if (pool.length === 0) pool = bank;
+
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  state[team].usedIds.add(chosen.id);
+  state[team].currentQ = chosen;
+  return chosen;
+}
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderQuestion(team) {
+  const qObj = getNextQuestion(team);
+  document.getElementById(`tag-${team}`).textContent = qObj.tag;
+  const formattedQ = qObj.q.includes('___')
+    ? qObj.q.replace('___', '<span class="blank-slot">?</span>')
+    : `${qObj.q} <span class="blank-slot">?</span>`;
+  document.getElementById(`q-text-${team}`).innerHTML = formattedQ;
+
+  const optsEl = document.getElementById(`opts-${team}`);
+  optsEl.innerHTML = '';
+  shuffle(qObj.opts).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => handleAnswer(team, opt, btn));
+    optsEl.appendChild(btn);
+  });
+}
+
+function updateTeamHUD(team) {
+  const s = state[team];
+  document.getElementById(`streak-${team}`).textContent = s.streak;
+  document.getElementById(`kills-${team}`).textContent = `击杀:${s.kills}`;
+  document.getElementById(`hp-fill-${team}`).style.width = Math.max(0, s.hp) + '%';
+  document.getElementById(`hp-text-${team}`).textContent = s.hp;
+
+  const shieldTag = document.getElementById(`shield-tag-${team}`);
+  const shieldDome = document.getElementById(`shield-dome-${team}`);
+  if (s.shield > 0) {
+    shieldTag.textContent = `🛡️${s.shield}`;
+    shieldTag.classList.add('active');
+    shieldDome.classList.add('active');
+  } else {
+    shieldTag.classList.remove('active');
+    shieldDome.classList.remove('active');
+  }
+
+  const next = s.streak + 1;
+  let txt = '下阶: 🗡️ 战士 (攻1)';
+  if (next === 2) txt = '下阶: 🏹 射手 (攻2 | 距3)';
+  else if (next === 3) txt = '下阶: 🐎 骑士 (攻3 | 速3)';
+  else if (next === 4) txt = '下阶: 🧨 炸弹人 (炸死4个)';
+  else if (next >= 5) txt = '下阶: ⭐ 4选1 王国援军!';
+  document.getElementById(`next-unit-${team}`).textContent = txt;
+}
+
+// ==========================================
+// 5. 答题连击出兵与 5 连对 4 选 1
+// ==========================================
+function handleAnswer(team, opt, btnEl) {
+  if (!gameRunning || state[team].locked) return;
+  const isCorrect = opt === state[team].currentQ.ans;
+  state[team].locked = true;
+  document.querySelectorAll(`#opts-${team} .opt-btn`).forEach(b => (b.disabled = true));
+
+  if (isCorrect) {
+    btnEl.classList.add('correct-flash');
+    state[team].streak += 1;
+    const streak = state[team].streak;
+    updateTeamHUD(team);
+
+    if (streak === 1) spawnDefender(team, 'warrior');
+    else if (streak === 2) spawnDefender(team, 'archer');
+    else if (streak === 3) spawnDefender(team, 'knight');
+    else if (streak === 4) spawnDefender(team, 'bomber');
+    else if (streak >= 5) {
+      sfxSpawn();
+      document.getElementById(`ult-${team}`).classList.add('active');
+      return;
+    }
+
+    setTimeout(() => {
+      state[team].locked = false;
+      renderQuestion(team);
+    }, 280);
+  } else {
+    btnEl.classList.add('wrong-flash');
+    sfxWrong();
+    state[team].streak = 0;
+    updateTeamHUD(team);
+    spawnFloatLabel(team, 95, '✖ 连对归零!', '#dc2626');
+
+    setTimeout(() => {
+      state[team].locked = false;
+      renderQuestion(team);
+    }, 480);
+  }
+}
+
+function pickFiveReward(team, choice) {
+  document.getElementById(`ult-${team}`).classList.remove('active');
+  state[team].streak = 0;
+
+  if (choice === 'turret') {
+    state[team].turret += 1;
+    document.getElementById(`turret-${team}`).classList.add('active');
+    spawnFloatLabel(team, 92, `🏰 炮塔升级 Lv.${state[team].turret}!`, '#92400e');
+  } else if (choice === 'shield') {
+    state[team].shield += 25;
+    spawnFloatLabel(team, 75, '🛡️ 城堡护盾 +25!', '#0369a1');
+  } else if (choice === 'hero') {
+    spawnDefender(team, 'hero');
+  } else if (choice === 'healer') {
+    spawnDefender(team, 'healer');
+  }
+
+  updateTeamHUD(team);
+  state[team].locked = false;
+  renderQuestion(team);
+}
+
+function spawnDefender(team, type) {
+  sfxSpawn();
+  const spec = DEFENDER_SPECS[type];
+  state[team].defenders.push({
+    id: entityIdCounter++,
+    type,
+    dist: 88,
+    hp: spec.hp,
+    maxHp: spec.hp,
+    atk: spec.atk,
+    range: spec.range,
+    speed: spec.speed,
+    cooldown: spec.cooldown,
+    lastAct: 0
+  });
+  spawnFloatLabel(team, 92, `+ ${spec.name}!`, team === 'red' ? '#b91c1c' : '#0369a1');
+}
+
+function triggerNuke(team) {
+  if (!gameRunning || state[team].nukeUsed) return;
+  state[team].nukeUsed = true;
+  const btn = document.getElementById(`nuke-${team}`);
+  btn.disabled = true;
+  btn.textContent = '⚡已使用';
+
+  sfxBoom();
+  const laneEl = document.getElementById(`lane-${team}`);
+  const flash = document.createElement('div');
+  flash.className = 'nuke-flash';
+  laneEl.appendChild(flash);
+  setTimeout(() => flash.remove(), 550);
+
+  const wiped = state[team].zombies.length;
+  state[team].kills += wiped;
+  state[team].zombies = [];
+  updateTeamHUD(team);
+  spawnFloatLabel(team, 140, `⚡ 圣光清场! 消灭 ${wiped} 只僵尸!`, '#b45309');
+}
+
+// ==========================================
+// 6. 僵尸生成：普通(6) : 速度(4) : 巨人(2) : 范围(1)
+// ==========================================
+function pickZombieSpec() {
+  const r = Math.floor(Math.random() * 13);
+  if (r < 6) return { kind: 'normal', hp: 3, maxHp: 3, atk: 1, speed: 1.05, range: 24, aoe: false };
+  if (r < 10) return { kind: 'runner', hp: 2, maxHp: 2, atk: 1, speed: 2.35, range: 24, aoe: false };
+  if (r < 12) return { kind: 'giant',  hp: 9, maxHp: 9, atk: 3, speed: 0.65, range: 28, aoe: false };
+  return { kind: 'toxic',  hp: 4, maxHp: 4, atk: 2, speed: 0.95, range: 48, aoe: true };
+}
+
+function spawnZombieWave() {
+  if (!gameRunning) return;
+  ['red', 'blue'].forEach(team => {
+    const laneW = document.getElementById(`lane-${team}`).clientWidth || 380;
+    const zSpec = pickZombieSpec();
+    state[team].zombies.push({
+      id: entityIdCounter++,
+      ...zSpec,
+      dist: Math.max(220, laneW - 24),
+      lastAct: 0
+    });
+  });
+}
+
+function restartSpawnTimer() {
+  clearInterval(spawnTimer);
+  if (gameRunning) {
+    spawnTimer = setInterval(spawnZombieWave, spawnIntervalMs);
+  }
+}
+
+// ==========================================
+// 7. 战场实时更新循环
+// ==========================================
+function updateBattle() {
+  if (!gameRunning) return;
+  const now = Date.now();
+
+  ['red', 'blue'].forEach(team => {
+    const s = state[team];
+    const laneW = document.getElementById(`lane-${team}`).clientWidth || 380;
+
+    if (s.turret > 0 && s.zombies.length > 0 && now - s.turretCd >= Math.max(550, 1400 - s.turret * 220)) {
+      const nearestZ = [...s.zombies].sort((a, b) => a.dist - b.dist)[0];
+      if (nearestZ && nearestZ.dist <= 240) {
+        s.turretCd = now;
+        s.projectiles.push({ dist: 92, speed: 8, dmg: 1 + s.turret, kind: 'cannon' });
+      }
+    }
+
+    s.defenders.forEach(d => {
+      if (d.hp <= 0) return;
+
+      if (d.type === 'healer') {
+        if (now - d.lastAct >= 1000) {
+          d.lastAct = now;
+          let healed = false;
+          s.defenders.forEach(ally => {
+            if (ally.hp > 0 && ally.hp < ally.maxHp && Math.abs(ally.dist - d.dist) <= d.range) {
+              ally.hp = Math.min(ally.maxHp, ally.hp + 1);
+              healed = true;
+            }
+          });
+          if (healed) spawnFloatLabel(team, d.dist, '💚 +1 治疗', '#15803d');
+        }
+        if (d.dist < 135) d.dist += d.speed;
+        return;
+      }
+
+      let targetZ = null;
+      let minGap = Infinity;
+      s.zombies.forEach(z => {
+        if (z.hp > 0) {
+          const gap = z.dist - d.dist;
+          if (gap >= -10 && gap < minGap) {
+            minGap = gap;
+            targetZ = z;
+          }
+        }
+      });
+
+      if (d.type === 'bomber') {
+        if (targetZ && minGap <= d.range) {
+          sfxBoom();
+          d.hp = 0;
+          spawnFxPop(team, targetZ.dist, '💥');
+          const victims = s.zombies
+            .filter(z => z.hp > 0 && Math.abs(z.dist - targetZ.dist) <= 95)
+            .sort((a, b) => Math.abs(a.dist - targetZ.dist) - Math.abs(b.dist - targetZ.dist))
+            .slice(0, 4);
+          victims.forEach(v => {
+            v.hp = 0;
+            s.kills += 1;
+          });
+          spawnFloatLabel(team, targetZ.dist, `💥 炸死 ${victims.length} 个!`, '#c2410c');
+          return;
+        }
+        if (d.dist < laneW - 35) d.dist += d.speed;
+        return;
+      }
+
+      if (targetZ && minGap <= d.range) {
+        if (now - d.lastAct >= d.cooldown) {
+          d.lastAct = now;
+          if (d.type === 'archer') {
+            s.projectiles.push({ dist: d.dist + 10, speed: 8.5, dmg: d.atk, kind: 'arrow' });
+          } else {
+            targetZ.hp -= d.atk;
+            spawnFxPop(team, targetZ.dist, d.type === 'hero' ? '⚡' : '⚔️');
+            if (targetZ.hp <= 0) s.kills += 1;
+          }
+        }
+      } else if (d.dist < laneW - 35) {
+        d.dist += d.speed;
+      }
+    });
+
+    const nextProjs = [];
+    s.projectiles.forEach(p => {
+      p.dist += p.speed;
+      const hitZ = s.zombies.find(z => z.hp > 0 && Math.abs(z.dist - p.dist) <= 16);
+      if (hitZ) {
+        hitZ.hp -= p.dmg;
+        spawnFxPop(team, hitZ.dist, p.kind === 'cannon' ? '🔥' : '✨');
+        if (hitZ.hp <= 0) s.kills += 1;
+        return;
+      }
+      if (p.dist < laneW) nextProjs.push(p);
+    });
+    s.projectiles = nextProjs;
+
+    s.zombies.forEach(z => {
+      if (z.hp <= 0) return;
+
+      let frontDef = null;
+      let minGap = Infinity;
+      s.defenders.forEach(d => {
+        if (d.hp > 0) {
+          const gap = z.dist - d.dist;
+          if (gap >= -8 && gap < minGap) {
+            minGap = gap;
+            frontDef = d;
+          }
+        }
+      });
+
+      if (frontDef && minGap <= z.range) {
+        if (now - z.lastAct >= 950) {
+          z.lastAct = now;
+          if (z.aoe) {
+            spawnFxPop(team, frontDef.dist, '☠️');
+            s.defenders.forEach(d => {
+              if (d.hp > 0 && Math.abs(d.dist - frontDef.dist) <= 55) d.hp -= z.atk;
+            });
+          } else {
+            frontDef.hp -= z.atk;
+          }
+        }
+      } else if (z.dist <= 84) {
+        if (now - z.lastAct >= 1000) {
+          z.lastAct = now;
+          const dmg = z.atk * 4;
+          if (s.shield > 0) {
+            const absorbed = Math.min(s.shield, dmg);
+            s.shield -= absorbed;
+            const rem = dmg - absorbed;
+            s.hp = Math.max(0, s.hp - rem);
+            spawnFloatLabel(team, 75, `🛡️ 护盾抵挡 -${absorbed}`, '#0369a1');
+          } else {
+            s.hp = Math.max(0, s.hp - dmg);
+            const cEl = document.getElementById(`castle-${team}`);
+            cEl.classList.remove('castle-hit');
+            void cEl.offsetWidth;
+            cEl.classList.add('castle-hit');
+            spawnFloatLabel(team, 75, `-${dmg} 城堡受损!`, '#dc2626');
+          }
+        }
+      } else {
+        z.dist -= z.speed;
+      }
+    });
+
+    s.defenders = s.defenders.filter(d => d.hp > 0);
+    s.zombies = s.zombies.filter(z => z.hp > 0);
+    updateTeamHUD(team);
+    renderLaneEntities(team);
+
+    if (s.hp <= 0) {
+      const winner = team === 'red' ? '🏆 蓝王城获胜！红王城已沦陷' : '🏆 红王城获胜！蓝王城已沦陷';
+      endGame(winner);
+    }
+  });
+}
+
+// ==========================================
+// 8. 像素精灵渲染与特效
+// ==========================================
+function getDefenderSVG(d, team) {
+  const flip = team === 'blue' ? 'transform="scale(-1,1) translate(-16,0)"' : '';
+  const col = team === 'red' ? '#dc2626' : '#0284c7';
+
+  if (d.type === 'archer') {
+    return `<svg width="24" height="30" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="5" y="2" width="6" height="5" fill="#fde68a"/><rect x="4" y="1" width="7" height="2" fill="#16a34a"/><rect x="4" y="7" width="7" height="7" fill="${col}"/><rect x="12" y="4" width="1" height="10" fill="#f59e0b"/><rect x="5" y="14" width="2" height="5" fill="#94a3b8"/><rect x="9" y="14" width="2" height="5" fill="#94a3b8"/></g></svg>`;
+  }
+  if (d.type === 'warrior') {
+    return `<svg width="32" height="38" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="4" y="1" width="8" height="6" fill="#fde68a"/><rect x="3" y="7" width="10" height="7" fill="${col}"/><rect x="13" y="3" width="2" height="11" fill="#f8fafc"/><rect x="4" y="14" width="3" height="5" fill="#cbd5e1"/><rect x="9" y="14" width="3" height="5" fill="#cbd5e1"/></g></svg>`;
+  }
+  if (d.type === 'knight') {
+    return `<svg width="40" height="44" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="5" y="1" width="7" height="5" fill="#cbd5e1"/><rect x="2" y="6" width="11" height="8" fill="${col}"/><rect x="1" y="10" width="14" height="4" fill="#92400e"/><rect x="13" y="2" width="2" height="12" fill="#fde047"/><rect x="3" y="14" width="3" height="6" fill="#78350f"/><rect x="10" y="14" width="3" height="6" fill="#78350f"/></g></svg>`;
+  }
+  if (d.type === 'bomber') {
+    return `<svg width="30" height="36" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="4" y="1" width="8" height="5" fill="#dc2626"/><rect x="8" y="0" width="3" height="2" fill="#fde047"/><rect x="4" y="6" width="8" height="8" fill="#1e293b"/><rect x="5" y="14" width="2" height="5" fill="#94a3b8"/><rect x="9" y="14" width="2" height="5" fill="#94a3b8"/></g></svg>`;
+  }
+  if (d.type === 'healer') {
+    return `<svg width="30" height="38" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="5" y="2" width="6" height="5" fill="#fde68a"/><rect x="4" y="7" width="8" height="9" fill="#f8fafc"/><rect x="7" y="9" width="2" height="4" fill="#16a34a"/><rect x="6" y="10" width="4" height="2" fill="#16a34a"/><rect x="13" y="3" width="1" height="13" fill="#fde047"/></g></svg>`;
+  }
+  return `<svg width="44" height="50" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="4" y="0" width="8" height="2" fill="#fde047"/><rect x="4" y="2" width="8" height="5" fill="#fde68a"/><rect x="2" y="7" width="12" height="8" fill="${col}"/><rect x="5" y="8" width="6" height="5" fill="#f59e0b"/><rect x="14" y="1" width="2" height="14" fill="#fef08a"/><rect x="3" y="15" width="3" height="5" fill="#e2e8f0"/><rect x="10" y="15" width="3" height="5" fill="#e2e8f0"/></g></svg>`;
+}
+
+function getZombieSVG(z, team) {
+  const flip = team === 'red' ? 'transform="scale(-1,1) translate(-16,0)"' : '';
+  if (z.kind === 'runner') {
+    return `<svg width="26" height="32" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="5" y="2" width="6" height="5" fill="#bef264"/><rect x="4" y="7" width="7" height="7" fill="#4d7c0f"/><rect x="5" y="14" width="2" height="5" fill="#365314"/><rect x="9" y="14" width="2" height="5" fill="#365314"/></g></svg>`;
+  }
+  if (z.kind === 'giant') {
+    return `<svg width="44" height="52" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="4" y="1" width="8" height="5" fill="#86efac"/><rect x="2" y="6" width="12" height="9" fill="#166534"/><rect x="5" y="8" width="6" height="4" fill="#ef4444"/><rect x="3" y="15" width="4" height="5" fill="#14532d"/><rect x="9" y="15" width="4" height="5" fill="#14532d"/></g></svg>`;
+  }
+  if (z.kind === 'toxic') {
+    return `<svg width="32" height="38" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="5" y="2" width="6" height="5" fill="#d8b4fe"/><rect x="4" y="7" width="8" height="7" fill="#6b21a8"/><rect x="6" y="9" width="4" height="3" fill="#4ade80"/><rect x="5" y="14" width="2" height="5" fill="#3b0764"/><rect x="9" y="14" width="2" height="5" fill="#3b0764"/></g></svg>`;
+  }
+  return `<svg width="28" height="35" viewBox="0 0 16 20" shape-rendering="crispEdges"><g ${flip}><rect x="5" y="2" width="6" height="5" fill="#86efac"/><rect x="4" y="7" width="8" height="7" fill="#15803d"/><rect x="5" y="14" width="2" height="5" fill="#1e293b"/><rect x="9" y="14" width="2" height="5" fill="#1e293b"/></g></svg>`;
+}
+
+function renderLaneEntities(team) {
+  const layer = document.getElementById(`entities-${team}`);
+  layer.querySelectorAll('.entity-unit, .projectile').forEach(el => el.remove());
+
+  state[team].defenders.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'entity-unit';
+    if (team === 'red') el.style.left = d.dist + 'px';
+    else el.style.right = d.dist + 'px';
+    const pct = Math.max(0, (d.hp / d.maxHp) * 100);
+    el.innerHTML = `<div class="mini-hp"><div class="mini-hp-fill" style="width:${pct}%;background:#38bdf8;"></div></div>${getDefenderSVG(d, team)}`;
+    layer.appendChild(el);
+  });
+
+  state[team].zombies.forEach(z => {
+    const el = document.createElement('div');
+    el.className = 'entity-unit';
+    if (team === 'red') el.style.left = z.dist + 'px';
+    else el.style.right = z.dist + 'px';
+    const pct = Math.max(0, (z.hp / z.maxHp) * 100);
+    el.innerHTML = `<div class="mini-hp"><div class="mini-hp-fill" style="width:${pct}%;background:#ef4444;"></div></div>${getZombieSVG(z, team)}`;
+    layer.appendChild(el);
+  });
+
+  state[team].projectiles.forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'projectile';
+    if (team === 'red') el.style.left = p.dist + 'px';
+    else el.style.right = p.dist + 'px';
+    el.innerHTML = p.kind === 'cannon' ? '🔥' : '🏹';
+    layer.appendChild(el);
+  });
+}
+
+function spawnFxPop(team, distPx, emoji) {
+  const layer = document.getElementById(`entities-${team}`);
+  const el = document.createElement('div');
+  el.className = 'fx-pop';
+  el.textContent = emoji;
+  if (team === 'red') el.style.left = distPx + 'px';
+  else el.style.right = distPx + 'px';
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), 420);
+}
+
+function spawnFloatLabel(team, distPx, text, color) {
+  const layer = document.getElementById(`entities-${team}`);
+  const el = document.createElement('div');
+  el.className = 'float-label';
+  el.textContent = text;
+  el.style.color = color;
+  if (team === 'red') el.style.left = Math.min(260, Math.max(55, distPx)) + 'px';
+  else el.style.right = Math.min(260, Math.max(55, distPx)) + 'px';
+  layer.appendChild(el);
+  setTimeout(() => el.remove(), 780);
+}
+
+// ==========================================
+// 9. 教师自定义题目面板逻辑
+// ==========================================
+function syncAnswerSelect() {
+  const opts = ['cqOpt1', 'cqOpt2', 'cqOpt3', 'cqOpt4'].map(id => document.getElementById(id).value.trim()).filter(Boolean);
+  const sel = document.getElementById('cqAnsSelect');
+  sel.innerHTML = '';
+  opts.forEach(o => {
+    const option = document.createElement('option');
+    option.value = o;
+    option.textContent = o;
+    sel.appendChild(option);
+  });
+}
+
+function renderCustomList() {
+  const box = document.getElementById('customListBox');
+  if (customQuestions.length === 0) {
+    box.innerHTML = '已添加自定义题目: 0 条（当前使用内置 30 道 CEFR A1 题）';
+    return;
+  }
+  box.innerHTML = `<b>已添加自定义题目 (${customQuestions.length} 条):</b><br>` +
+    customQuestions.map((item, idx) => `${idx + 1}. [${item.tag}] ${item.q} → <b>${item.ans}</b>`).join('<br>');
+}
+
+// ==========================================
+// 10. 生命周期控制
+// ==========================================
+function startGame() {
+  getAudioContext();
+  sfxSpawn();
+
+  document.getElementById('modalBackdrop').style.display = 'none';
+  clearInterval(loopTimer);
+  clearInterval(spawnTimer);
+  clearInterval(secTimer);
+
+  elapsedSeconds = 0;
+  gameRunning = true;
+  spawnIntervalMs = parseInt(document.getElementById('spawnSpeedSelect').value, 10) || 1000;
+
+  ['red', 'blue'].forEach(team => {
+    state[team] = {
+      hp: 100, shield: 0, streak: 0, kills: 0, turret: 0, turretCd: 0,
+      nukeUsed: false, currentQ: null, usedIds: new Set(), defenders: [], zombies: [], projectiles: [], locked: false
+    };
+    const nukeBtn = document.getElementById(`nuke-${team}`);
+    nukeBtn.disabled = false;
+    nukeBtn.textContent = '⚡清场(1)';
+    document.getElementById(`turret-${team}`).classList.remove('active');
+    document.getElementById(`ult-${team}`).classList.remove('active');
+    updateTeamHUD(team);
+    renderQuestion(team);
+  });
+
+  spawnZombieWave();
+  loopTimer = setInterval(updateBattle, 45);
+  spawnTimer = setInterval(spawnZombieWave, spawnIntervalMs);
+  secTimer = setInterval(() => {
+    if (!gameRunning) return;
+    elapsedSeconds += 1;
+    const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+    const s = String(elapsedSeconds % 60).padStart(2, '0');
+    document.getElementById('survivalTimer').textContent = `⏱️ ${m}:${s}`;
+  }, 1000);
+}
+
+function endGame(headline) {
+  gameRunning = false;
+  clearInterval(loopTimer);
+  clearInterval(spawnTimer);
+  clearInterval(secTimer);
+
+  const modal = document.getElementById('modalContent');
+  modal.innerHTML = `
+    <span class="corner-orn c-tl"></span>
+    <span class="corner-orn c-tr"></span>
+    <span class="corner-orn c-bl"></span>
+    <span class="corner-orn c-br"></span>
+    <div class="chapter-ribbon">KINGDOM CHRONICLE · 守城战报</div>
+    <h1>${headline}</h1>
+    <div class="sub-line">守城坚持时间: ${document.getElementById('survivalTimer').textContent}</div>
+    <div class="rules-grid">
+      <div class="rule-tile"><span>🔴</span><div><b>红王城战绩</b><br>剩余血量: <b>${state.red.hp}</b> | 击杀僵尸: <b>${state.red.kills}</b></div></div>
+      <div class="rule-tile"><span>🔵</span><div><b>蓝王城战绩</b><br>剩余血量: <b>${state.blue.hp}</b> | 击杀僵尸: <b>${state.blue.kills}</b></div></div>
+    </div>
+    <button class="start-btn" id="replayBtn" type="button">
+      <span>◆</span>
+      <span>🔄 再战一局</span>
+      <span>◆</span>
+    </button>
+  `;
+  document.getElementById('modalBackdrop').style.display = 'flex';
+  document.getElementById('replayBtn').addEventListener('click', startGame);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('startGameBtn').addEventListener('click', startGame);
+  document.getElementById('resetBtn').addEventListener('click', () => location.reload());
+  document.getElementById('soundToggleBtn').addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    getAudioContext();
+    document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊 音效:开' : '🔇 音效:关';
+  });
+
+  document.getElementById('spawnSpeedSelect').addEventListener('change', (e) => {
+    spawnIntervalMs = parseInt(e.target.value, 10) || 1000;
+    restartSpawnTimer();
+  });
+
+  document.getElementById('nuke-red').addEventListener('click', () => triggerNuke('red'));
+  document.getElementById('nuke-blue').addEventListener('click', () => triggerNuke('blue'));
+
+  const teacherBackdrop = document.getElementById('teacherBackdrop');
+  document.getElementById('openTeacherBtn').addEventListener('click', () => {
+    renderCustomList();
+    syncAnswerSelect();
+    teacherBackdrop.classList.add('active');
+  });
+  document.getElementById('closeTeacherBtn').addEventListener('click', () => {
+    teacherBackdrop.classList.remove('active');
+  });
+
+  ['cqOpt1', 'cqOpt2', 'cqOpt3', 'cqOpt4'].forEach(id => {
+    document.getElementById(id).addEventListener('input', syncAnswerSelect);
+  });
+
+  document.getElementById('customQuestionForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const tag = document.getElementById('cqTag').value.trim() || '自定义题目';
+    const q = document.getElementById('cqSentence').value.trim();
+    const opts = ['cqOpt1', 'cqOpt2', 'cqOpt3', 'cqOpt4'].map(id => document.getElementById(id).value.trim());
+    const ans = document.getElementById('cqAnsSelect').value;
+
+    if (!q || opts.some(o => !o) || !ans) return;
+
+    customQuestions.unshift({
+      id: nextCustomId++,
+      tag,
+      q,
+      opts,
+      ans
+    });
+
+    document.getElementById('cqSentence').value = '';
+    ['cqOpt1', 'cqOpt2', 'cqOpt3', 'cqOpt4'].forEach(id => (document.getElementById(id).value = ''));
+    syncAnswerSelect();
+    renderCustomList();
+
+    if (gameRunning) {
+      state.red.usedIds.clear();
+      state.blue.usedIds.clear();
+      renderQuestion('red');
+      renderQuestion('blue');
+    }
+  });
+
+  document.getElementById('clearCustomBtn').addEventListener('click', () => {
+    customQuestions = [];
+    renderCustomList();
+  });
+});
+</script>
+</body>
+</html>
